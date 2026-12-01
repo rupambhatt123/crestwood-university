@@ -1,0 +1,420 @@
+{
+  "common": {
+    "logo": "/l1.webp",
+    "footerLogo": "/white-logo.png",
+    "siteNamePrimary": "Crestwood",
+    "siteNameAccent": "University",
+    "tagline": "A leading university committed to academic excellence, innovation, and overall student development.",
+    "phone": "+1 000 000 000",
+    "email": "info@xyz.com",
+    "address": "123 University, New York, NY 10001, USA",
+    "socialLinks": [
+      { "id": "facebook", "label": "Facebook", "mark": "f", "href": "#home" },
+      { "id": "instagram", "label": "Instagram", "mark": "ig", "href": "#home" },
+      { "id": "youtube", "label": "YouTube", "mark": "yt", "href": "#home" },
+      { "id": "linkedin", "label": "LinkedIn", "mark": "in", "href": "#home" }
+    ]
+  },
+  "categories": {
+    "EducationUniversity": {
+      "templateComponents": {
+        "template-1": {
+          "shared": {
+            "Header": "UniHeader1",
+            "Footer": "UniFooter1"
+          },
+          "pages": {
+            "home": {
+              "components": [
+                { "key": "Hero", "component": "UniHero1" },
+                { "key": "About", "component": "UniAbout1" },
+                { "key": "Programs", "component": "UniPrograms1" },
+                { "key": "WhyChooseUs", "component": "UniWhyChoose1" },
+                { "key": "Stats", "component": "UniStats1" },
+                { "key": "CampusLife", "component": "UniCampusLife1" },
+                { "key": "Faculty", "component": "UniFaculty1" },
+                { "key": "Faqs", "component": "UniFaqs1" },
+                { "key": "Contact", "component": "UniContact1" }
+              ]
+            }
+          }
+        }
+      },
+      "sections": {
+        "Header": {
+          "variants": {
+            "UniHeader1": {
+              "logo": "/l1.webp",
+              "homeHref": "#home",
+              "homeAriaLabel": "Crestwood University home",
+              "menuAriaLabel": "Toggle Menu",
+              "defaultActiveNav": "Home",
+              "navLinks": [
+                { "label": "Home", "href": "#home", "id": "home" },
+                { "label": "About Us", "href": "#about", "id": "about" },
+                { "label": "Our Programs", "href": "#programs", "id": "programs" },
+                { "label": "Why Choose Us", "href": "#why-us", "id": "why-us" },
+                { "label": "Campus Life", "href": "#campus-life", "id": "campus-life" },
+                { "label": "Our Faculty", "href": "#faculty", "id": "faculty" },
+                { "label": "FAQs", "href": "#faqs", "id": "faqs" }
+              ],
+              "ctaButton": {
+                "label": "Contact Us",
+                "href": "#contact"
+              }
+            }
+          }
+        },
+        "Hero": {
+          "variants": {
+            "UniHero1": {
+              "sectionId": "home",
+              "eyebrow": "Higher Education for a Brighter Tomorrow",
+              "headlinePrefix": "Find The Best",
+              "headlineBlue": "University Programs",
+              "headlineMiddle": "For Your",
+              "headlineRed": "Bright Future",
+              "subheadline": "Discover a world of knowledge, research, and opportunities at Crestwood University and build a successful career.",
+              "students": [
+                {
+                  "id": 1,
+                  "image": "/p8.webp",
+                  "alt": "Crestwood student holding yellow notebook",
+                  "offset": "-translate-y-3 md:-translate-y-5",
+                  "height": "h-[260px] sm:h-[310px] md:h-[350px]"
+                },
+                {
+                  "id": 2,
+                  "image": "/aarav.webp",
+                  "alt": "Crestwood male student with headphones",
+                  "offset": "translate-y-5 md:translate-y-9",
+                  "height": "h-[230px] sm:h-[265px] md:h-[300px]"
+                },
+                {
+                  "id": 3,
+                  "image": "/ananya.webp",
+                  "alt": "Crestwood student holding tablet",
+                  "offset": "-translate-y-5 md:-translate-y-9",
+                  "height": "h-[300px] sm:h-[350px] md:h-[400px]"
+                },
+                {
+                  "id": 4,
+                  "image": "/rajat.webp",
+                  "alt": "Crestwood male student in black hoodie",
+                  "offset": "translate-y-5 md:translate-y-9",
+                  "height": "h-[230px] sm:h-[265px] md:h-[300px]"
+                },
+                {
+                  "id": 5,
+                  "image": "/riya.webp",
+                  "alt": "Crestwood student holding textbook",
+                  "offset": "-translate-y-3 md:-translate-y-5",
+                  "height": "h-[260px] sm:h-[310px] md:h-[350px]"
+                }
+              ]
+            }
+          }
+        },
+        "About": {
+          "variants": {
+            "UniAbout1": {
+              "sectionId": "about",
+              "eyebrow": "ABOUT US",
+              "titleLine1": "CRESTWOOD",
+              "titleLine2": "UNIVERSITY",
+              "subtitleLine1": "A Modern University for",
+              "subtitleLine2": "Global Opportunities",
+              "bgImage": "/hero2.webp",
+              "bgImageAlt": "Crestwood University campus building",
+              "paragraphs": [
+                "Crestwood University is a leading institution dedicated to academic excellence, innovation, and holistic development. We offer industry-aligned programs, world-class faculty, and a vibrant learning environment that nurtures talent, builds global perspectives, and prepares students for successful careers.",
+                "Our mission is to provide quality education, foster research and innovation, and create future leaders who can make a meaningful impact in the world."
+              ]
+            }
+          }
+        },
+        "Programs": {
+          "variants": {
+            "UniPrograms1": {
+              "sectionId": "programs",
+              "eyebrow": "Our Programs",
+              "titlePrefix": "Explore Our",
+              "titleHighlight": "Academic Programs",
+              "subtitle": "Discover a wide range of industry-focused programs designed to build knowledge, skills, and successful careers.",
+              "cards": [
+                {
+                  "id": "undergraduate",
+                  "title": "Undergraduate Programs",
+                  "description": "Build a strong academic foundation with our career-oriented undergraduate courses.",
+                  "image": "/aarav.webp",
+                  "imageAlt": "Undergraduate student in library",
+                  "icon": "graduation",
+                  "accent": "red"
+                },
+                {
+                  "id": "postgraduate",
+                  "title": "Postgraduate Programs",
+                  "description": "Advance your expertise with specialized postgraduate programs for higher career growth.",
+                  "image": "/ananya.webp",
+                  "imageAlt": "Postgraduate student with laptop",
+                  "icon": "book",
+                  "accent": "blue"
+                },
+                {
+                  "id": "professional",
+                  "title": "Professional Programs",
+                  "description": "Gain industry-ready skills through our short-term and certification programs.",
+                  "image": "/riya.webp",
+                  "imageAlt": "Student on campus",
+                  "icon": "award",
+                  "accent": "red"
+                }
+              ]
+            }
+          }
+        },
+        "WhyChooseUs": {
+          "variants": {
+            "UniWhyChoose1": {
+              "sectionId": "why-us",
+              "eyebrow": "Why Choose Us",
+              "titlePrefix": "A Student-Centric Approach for Your",
+              "titleHighlight": "Brighter Future",
+              "subtitle": "We are committed to providing a high-quality, industry-relevant education that empowers students to achieve their academic and career goals.",
+              "bgImage": "/a1.webp",
+              "bgImageAlt": "Crestwood University campus courtyard",
+              "features": [
+                {
+                  "id": "academic-excellence",
+                  "title": "Academic Excellence",
+                  "description": "Industry-focused curriculum and modern learning methods for real-world success.",
+                  "icon": "graduation",
+                  "accent": "navy",
+                  "offsetClass": "lg:ml-0"
+                },
+                {
+                  "id": "expert-faculty",
+                  "title": "Expert Faculty",
+                  "description": "Learn from experienced and dedicated educators who guide you at every step.",
+                  "icon": "users",
+                  "accent": "red",
+                  "offsetClass": "lg:ml-24"
+                },
+                {
+                  "id": "career-opportunities",
+                  "title": "Career Opportunities",
+                  "description": "Strong industry connections, internships, and placement support to build a successful career.",
+                  "icon": "book",
+                  "accent": "navy",
+                  "offsetClass": "lg:ml-48"
+                }
+              ]
+            }
+          }
+        },
+        "Stats": {
+          "variants": {
+            "UniStats1": {
+              "sectionId": "stats",
+              "items": [
+                {
+                  "id": "programs-count",
+                  "value": "50+",
+                  "label": "Academic Programs",
+                  "icon": "graduation",
+                  "accent": "blue"
+                },
+                {
+                  "id": "faculty-count",
+                  "value": "200+",
+                  "label": "Expert Faculty",
+                  "icon": "users",
+                  "accent": "orange"
+                },
+                {
+                  "id": "placement-support",
+                  "value": "100%",
+                  "label": "Placement Support",
+                  "icon": "award",
+                  "accent": "blue"
+                },
+                {
+                  "id": "students-enrolled",
+                  "value": "15K+",
+                  "label": "Students Enrolled",
+                  "icon": "bookCheck",
+                  "accent": "orange"
+                }
+              ]
+            }
+          }
+        },
+        "CampusLife": {
+          "variants": {
+            "UniCampusLife1": {
+              "sectionId": "campus-life",
+              "eyebrow": "Campus Life",
+              "titlePrefix": "Experience a Vibrant",
+              "titleHighlight": "Campus Life",
+              "subtitle": "More than just academics — our campus offers a lively, inclusive, and enriching environment that helps you learn, grow, and create lifelong memories.",
+              "col1": [
+                { "id": "c1", "src": "/c2.webp", "alt": "Student walking on campus" },
+                { "id": "c2", "src": "/c4.webp", "alt": "Student playing guitar" }
+              ],
+              "col2": {
+                "id": "c3",
+                "src": "/c5.webp",
+                "alt": "Basketball game on campus court"
+              },
+              "col3Top": {
+                "id": "c4",
+                "src": "/c7.webp",
+                "alt": "Students collaborating on laptop"
+              },
+              "col3Mid": {
+                "id": "c5",
+                "src": "/c8.webp",
+                "alt": "Annual university concert"
+              },
+              "col3Bottom": [
+                { "id": "c6", "src": "/c9.webp", "alt": "Reading in library" },
+                { "id": "c7", "src": "/c10.webp", "alt": "Student speaking at seminar" }
+              ],
+              "col4": [
+                { "id": "c8", "src": "/c11.webp", "alt": "Cultural dance performance" },
+                { "id": "c9", "src": "/c12.webp", "alt": "Students sitting on campus lawn" }
+              ]
+            }
+          }
+        },
+        "Faculty": {
+          "variants": {
+            "UniFaculty1": {
+              "sectionId": "faculty",
+              "badge": "MEET OUR FACULTY",
+              "titleFirst": "Meet",
+              "titleItalic": "Our",
+              "titleHighlight": "Expert Faculty",
+              "description": "Our faculty members are industry experts with years of practical experience, dedicated to guiding, mentoring, and inspiring students towards real-world success.",
+              "prevAriaLabel": "Previous faculty",
+              "nextAriaLabel": "Next faculty",
+              "members": [
+                {
+                  "id": "sophia",
+                  "name": "Sophia Martinez",
+                  "role": "Web Development Instructor",
+                  "image": "/p8.webp"
+                },
+                {
+                  "id": "david",
+                  "name": "David Thompson",
+                  "role": "Digital Marketing Instructor",
+                  "image": "/p1.avif"
+                },
+                {
+                  "id": "michael",
+                  "name": "Michael Stevens",
+                  "role": "Data Science Instructor",
+                  "image": "/p9.jpg"
+                }
+              ]
+            }
+          }
+        },
+        "Faqs": {
+          "variants": {
+            "UniFaqs1": {
+              "sectionId": "faqs",
+              "badge": "FAQs",
+              "titlePrefix": "Frequently Asked",
+              "titleHighlight": "Questions",
+              "image": "/p8.webp",
+              "imageAlt": "Student holding textbooks",
+              "defaultOpenIndex": 0,
+              "items": [
+                {
+                  "question": "What is EduMove and how does it work?",
+                  "answer": "EduMove is an online learning platform offering interactive courses, expert-led tutorials, and personalized learning paths to help you achieve your educational goals efficiently."
+                },
+                {
+                  "question": "How can I communicate with my instructor?",
+                  "answer": "Students can connect directly with instructors through the student portal, live Q&A sessions, and scheduled academic mentoring hours."
+                },
+                {
+                  "question": "Are there interactive features for students?",
+                  "answer": "Yes, every course includes hands-on projects, interactive assessments, discussion forums, and collaborative workshops."
+                },
+                {
+                  "question": "What courses are available on EduMove?",
+                  "answer": "We offer undergraduate, postgraduate, and industry-certified professional programs across technology, management, and digital disciplines."
+                },
+                {
+                  "question": "Is there a certificate after course completion?",
+                  "answer": "Yes, students receive an official verified certificate upon successful completion of their coursework and evaluations."
+                },
+                {
+                  "question": "Can I access the courses on my mobile device?",
+                  "answer": "Yes, all course materials, recorded sessions, and student resources are fully accessible on smartphones and tablets."
+                }
+              ]
+            }
+          }
+        },
+        "Contact": {
+          "variants": {
+            "UniContact1": {
+              "sectionId": "contact",
+              "eyebrow": "Contact Us",
+              "titlePrefix": "Get in Touch",
+              "titleHighlight": "With Us",
+              "subtitle": "Have questions or need assistance? Fill out the form below and our team will get back to you shortly.",
+              "form": {
+                "fields": {
+                  "name": "Full Name",
+                  "email": "Email Address",
+                  "phone": "Phone Number",
+                  "courseDefault": "Select Course",
+                  "message": "Your Message"
+                },
+                "courses": [
+                  { "value": "undergraduate", "label": "Undergraduate Programs" },
+                  { "value": "postgraduate", "label": "Postgraduate Programs" },
+                  { "value": "professional", "label": "Professional Programs" }
+                ],
+                "submitLabel": "Send Message",
+                "successMessage": "Thank you! Your message has been received. Our team will get back to you shortly."
+              }
+            }
+          }
+        },
+      "Footer": {
+  "variants": {
+    "UniFooter1": {
+      "logo": "/white-logo.png",
+      "quickLinksHeading": "Quick Links",
+      "moreLinksHeading": "More Links",
+      "contactHeading": "Get in Touch",
+      "quickLinks": [
+        { "label": "Home", "href": "#home" },
+        { "label": "About Us", "href": "#about" },
+        { "label": "Our Programs", "href": "#programs" },
+        { "label": "Why Choose Us", "href": "#why-us" }
+      ],
+      "moreLinks": [
+        { "label": "Campus Life", "href": "#campus-life" },
+        { "label": "Our Faculty", "href": "#faculty" },
+        { "label": "FAQs", "href": "#faqs" }
+      ],
+      "copyrightPrefix": "© 2026",
+      "copyrightBrand": "Crestwood University",
+      "copyrightSuffix": ". All Rights Reserved.",
+      "poweredByPrefix": "Powered By",
+      "poweredByName": "Lestow",
+      "poweredByHref": "https://lestow.com"
+    }
+  }
+}
+      }
+    }
+  }
+}
