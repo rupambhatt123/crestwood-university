@@ -8,13 +8,33 @@
     "phone": "+1 000 000 000",
     "email": "info@xyz.com",
     "address": "123 University, New York, NY 10001, USA",
-    "socialLinks": [
-      { "id": "facebook", "label": "Facebook", "mark": "f", "href": "#home" },
-      { "id": "instagram", "label": "Instagram", "mark": "ig", "href": "#home" },
-      { "id": "youtube", "label": "YouTube", "mark": "yt", "href": "#home" },
-      { "id": "linkedin", "label": "LinkedIn", "mark": "in", "href": "#home" }
-    ]
-  },
+   "socialLinks": [
+    {
+      "id": "facebook",
+      "label": "Facebook",
+      "mark": "f",
+      "href": "https://www.facebook.com"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "mark": "ig",
+      "href": "https://www.instagram.com"
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube",
+      "mark": "yt",
+      "href": "https://www.youtube.com"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "mark": "in",
+      "href": "https://www.linkedin.com"
+    }
+  ]
+},
   "categories": {
     "EducationUniversity": {
       "templateComponents": {
@@ -391,27 +411,28 @@
   "variants": {
     "UniFooter1": {
       "logo": "/white-logo.png",
-      "quickLinksHeading": "Quick Links",
-      "moreLinksHeading": "More Links",
-      "contactHeading": "Get in Touch",
-      "quickLinks": [
-        { "label": "Home", "href": "#home" },
-        { "label": "About Us", "href": "#about" },
-        { "label": "Our Programs", "href": "#programs" },
-        { "label": "Why Choose Us", "href": "#why-us" }
-      ],
-      "moreLinks": [
-        { "label": "Campus Life", "href": "#campus-life" },
-        { "label": "Our Faculty", "href": "#faculty" },
-        { "label": "FAQs", "href": "#faqs" }
-      ],
-      "copyrightPrefix": "© 2026",
-      "copyrightBrand": "Crestwood University",
-      "copyrightSuffix": ". All Rights Reserved.",
-      "poweredByPrefix": "Powered By",
-      "poweredByName": "Lestow",
-      "poweredByHref": "https://lestow.com"
-    }
+    
+  "quickLinksHeading": "Quick Links",
+  "quickLinks": [
+    { "label": "Home", "href": "#home" },
+    { "label": "About Us", "href": "#about" },
+    { "label": "Programs", "href": "#programs" },
+    { "label": "Faculty", "href": "#faculty" }
+  ],
+  "moreLinksHeading": "More Links",
+  "moreLinks": [
+    { "label": "Campus Life", "href": "#campus-life" },
+    { "label": "FAQs", "href": "#faqs" },
+    { "label": "Contact", "href": "#contact" }
+  ],
+  "contactHeading": "Get in Touch",
+  "copyrightPrefix": "© 2026",
+  "copyrightBrand": "Crestwood University",
+  "copyrightSuffix": ". All rights reserved.",
+  "poweredByPrefix": "Powered by",
+  "poweredByName": "Lestow",
+  "poweredByHref": "https://lestow.com"
+}
   }
 }
       }

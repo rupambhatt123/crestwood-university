@@ -19,6 +19,22 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 type BrandIcon = React.FC<{ className?: string }>;
 
+type SocialPlatform =
+  | "facebook"
+  | "instagram"
+  | "youtube"
+  | "linkedin"
+  | "twitter"
+  | null;
+
+const DEFAULT_SOCIAL_URLS: Record<Exclude<SocialPlatform, null>, string> = {
+  facebook: "https://www.facebook.com",
+  instagram: "https://www.instagram.com",
+  youtube: "https://www.youtube.com",
+  linkedin: "https://www.linkedin.com",
+  twitter: "https://x.com",
+};
+
 const svgProps = {
   viewBox: "0 0 24 24",
   fill: "none",
@@ -64,14 +80,51 @@ const Twitter: BrandIcon = ({ className }) => (
   </svg>
 );
 
-function getSocialIcon(item: { id?: string; label?: string; mark?: string }): BrandIcon | null {
-  const key = `${item.id ?? ""} ${item.label ?? ""} ${item.mark ?? ""}`.toLowerCase();
-  if (/(facebook|\bfb\b|\bf\b)/.test(key)) return Facebook;
-  if (/(instagram|insta|\big\b)/.test(key)) return Instagram;
-  if (/(youtube|\byt\b|\bu\b)/.test(key)) return Youtube;
-  if (/(linkedin|\bin\b)/.test(key)) return Linkedin;
-  if (/(twitter|\bx\b)/.test(key)) return Twitter;
+const PLATFORM_ICON_MAP: Record<Exclude<SocialPlatform, null>, BrandIcon> = {
+  facebook: Facebook,
+  instagram: Instagram,
+  youtube: Youtube,
+  linkedin: Linkedin,
+  twitter: Twitter,
+};
+
+function detectPlatform(item: {
+  id?: string;
+  label?: string;
+  mark?: string;
+  href?: string;
+}): SocialPlatform {
+  const key = `${item.id ?? ""} ${item.label ?? ""} ${item.mark ?? ""} ${
+    item.href ?? ""
+  }`.toLowerCase();
+  if (/(facebook|\bfb\b|fb\.com|facebook\.com)/.test(key)) return "facebook";
+  if (/(instagram|insta|\big\b|instagram\.com)/.test(key)) return "instagram";
+  if (/(youtube|\byt\b|youtube\.com|youtu\.be)/.test(key)) return "youtube";
+  if (/(linkedin|\bin\b|linkedin\.com)/.test(key)) return "linkedin";
+  if (/(twitter|\bx\b|twitter\.com|x\.com)/.test(key)) return "twitter";
   return null;
+}
+
+function resolveSocialHref(
+  rawHref: string | undefined,
+  platform: SocialPlatform
+): string {
+  const trimmed = (rawHref ?? "").trim();
+  const fallback = platform ? DEFAULT_SOCIAL_URLS[platform] : "#";
+
+  if (!trimmed || trimmed.startsWith("#") || trimmed === "/") {
+    return fallback;
+  }
+
+  if (/^(javascript|data|vbscript):/i.test(trimmed)) {
+    return fallback;
+  }
+
+  if (/^https?:\/\//i.test(trimmed)) {
+    return trimmed;
+  }
+
+  return `https://${trimmed.replace(/^\/+/, "")}`;
 }
 
 const linkClass =
@@ -175,14 +228,19 @@ export default function Footer({ common, data }: FooterProps) {
 
             <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:mt-5 sm:gap-3.5">
               {common.socialLinks.map((item) => {
-                const Icon = getSocialIcon(item);
+                const platform = detectPlatform(item);
+                const Icon = platform ? PLATFORM_ICON_MAP[platform] : null;
+                const safeHref = resolveSocialHref(item.href, platform);
+                const isExternal = safeHref !== "#";
+
                 return (
                   <a
                     key={item.id}
-                    href={item.href}
-                    aria-label={item.label}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={safeHref}
+                    aria-label={item.label || platform || "Social link"}
+                    {...(isExternal
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
                     className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white/80 text-xs font-bold uppercase text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-[#021C47] hover:shadow-[0_8px_20px_rgba(255,255,255,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#021C47] sm:h-11 sm:w-11 sm:text-sm"
                   >
                     {Icon ? <Icon className="h-4 w-4 sm:h-5 sm:w-5" /> : item.mark}

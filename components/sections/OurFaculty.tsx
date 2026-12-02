@@ -48,38 +48,26 @@ function FacultyCard({
       }`}
     >
       <div
-        className={`flex items-start justify-between gap-2 ${
+        className={
           compact
-            ? "px-2.5 pb-2 pt-2"
-            : "px-3.5 pb-3 pt-3 sm:min-h-[7.25rem] sm:px-4 md:min-h-[6.75rem] lg:min-h-[6.5rem] xl:min-h-[7.5rem]"
-        }`}
+            ? "px-3 pb-2.5 pt-2.5"
+            : "px-4 pb-3 pt-3 sm:min-h-[7.25rem] sm:px-5 md:min-h-[6.75rem] lg:min-h-[6.5rem] xl:min-h-[7.5rem]"
+        }
       >
-        <div className="min-w-0">
-          <h3
-            className={`font-extrabold leading-[1.12] text-[#0B2A8A] ${
-              compact ? "text-base" : "text-xl xl:text-[26px]"
-            }`}
-          >
-            {member.name}
-          </h3>
-          <p
-            className={`mt-0.5 font-medium leading-snug text-slate-700 ${
-              compact ? "text-[11px]" : "text-xs sm:text-sm xl:text-[15px]"
-            }`}
-          >
-            {member.role}
-          </p>
-        </div>
-        <span
-          className={`flex shrink-0 items-center justify-center rounded-full bg-[#E11D1D] text-white shadow-md transition-transform duration-300 group-hover:translate-x-0.5 group-hover:scale-110 ${
-            compact ? "h-7 w-7" : "h-9 w-9 xl:h-10 xl:w-10"
+        <h3
+          className={`font-extrabold leading-[1.12] text-[#0B2A8A] ${
+            compact ? "text-base" : "text-xl xl:text-[26px]"
           }`}
         >
-          <ArrowRight
-            className={compact ? "h-3 w-3" : "h-4 w-4 xl:h-5 xl:w-5"}
-            strokeWidth={3}
-          />
-        </span>
+          {member.name}
+        </h3>
+        <p
+          className={`mt-1 font-medium leading-snug text-slate-700 ${
+            compact ? "text-[11px]" : "text-xs sm:text-sm xl:text-[15px]"
+          }`}
+        >
+          {member.role}
+        </p>
       </div>
 
       <div
@@ -138,7 +126,6 @@ export default function OurFaculty({ data }: { data: UniFaculty1Data }) {
       id={data.sectionId}
       className="relative w-full overflow-hidden bg-[#05298A] py-8 text-white sm:py-10 lg:py-12"
     >
-      {/* ───────── Background theme ───────── */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-gradient-to-br from-[#0A33A8] via-[#05298A] to-[#041F6B]" />
         <div
@@ -165,7 +152,6 @@ export default function OurFaculty({ data }: { data: UniFaculty1Data }) {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.15fr_3fr] lg:gap-8 xl:gap-10">
-          {/* ───────── Left copy ───────── */}
           <motion.div
             variants={left}
             initial="hidden"
@@ -209,7 +195,6 @@ export default function OurFaculty({ data }: { data: UniFaculty1Data }) {
               {data.description}
             </motion.p>
 
-            {/* Desktop / Tablet Arrows */}
             <motion.div
               variants={leftItem}
               className="mt-5 hidden items-center gap-3 sm:flex"
@@ -237,7 +222,6 @@ export default function OurFaculty({ data }: { data: UniFaculty1Data }) {
             </motion.div>
           </motion.div>
 
-          {/* ───────── Phone View: Compact Card + Slide Arrows Below ───────── */}
           {totalMembers > 0 && currentMember && (
             <div className="sm:hidden">
               <div className="mx-auto max-w-[235px]">
@@ -299,7 +283,6 @@ export default function OurFaculty({ data }: { data: UniFaculty1Data }) {
             </div>
           )}
 
-          {/* ───────── Tablet & Desktop Faculty Cards ───────── */}
           <div className="mx-auto hidden w-full max-w-none grid-cols-2 gap-5 sm:grid md:grid-cols-3 lg:gap-6 xl:gap-7">
             {orderedFaculty.map((member, idx) => (
               <FacultyCard
@@ -318,3 +301,4 @@ export default function OurFaculty({ data }: { data: UniFaculty1Data }) {
     </section>
   );
 }
+

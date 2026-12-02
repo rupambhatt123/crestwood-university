@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
 import type { CommonData, UniHeader1Data } from "@/types";
@@ -11,12 +11,47 @@ interface NavbarProps {
 }
 
 export default function Navbar({ common, data }: NavbarProps) {
-  const [activeHref, setActiveHref] = useState<string>(data.homeHref || "#home");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
   const logoSrc = data.logo || common.logo;
   const contactHref = data.ctaButton.href || "#contact";
   const homeHref = data.homeHref || "#home";
+
+  const [activeHref, setActiveHref] = useState<string>(homeHref);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const scrollToSection = useCallback(
+    (href: string) => {
+      if (href === homeHref || href === "#home") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      if (href.startsWith("#")) {
+        const target = document.getElementById(href.slice(1));
+        if (target) {
+          const headerHeight = 76;
+          const y =
+            target.getBoundingClientRect().top + window.scrollY - headerHeight;
+          window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        }
+      }
+    },
+    [homeHref]
+  );
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      const currentHash = window.location.hash || homeHref;
+      setActiveHref(currentHash);
+      scrollToSection(currentHash);
+    };
+
+    if (window.location.hash) {
+      setActiveHref(window.location.hash);
+    }
+
+    window.addEventListener("popstate", syncFromHash);
+    return () => window.removeEventListener("popstate", syncFromHash);
+  }, [homeHref, scrollToSection]);
 
   useEffect(() => {
     const trackedHrefs = [
@@ -59,29 +94,16 @@ export default function Navbar({ common, data }: NavbarProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [data.navLinks, homeHref, contactHref]);
 
-  const scrollToSection = (href: string) => {
-    if (href === homeHref || href === "#home") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
-
-    if (href.startsWith("#")) {
-      const target = document.getElementById(href.slice(1));
-      if (target) {
-        const headerHeight = 76;
-        const y =
-          target.getBoundingClientRect().top + window.scrollY - headerHeight;
-        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
-      }
-    }
-  };
-
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string
   ) => {
     e.preventDefault();
     setActiveHref(href);
+
+    if (href.startsWith("#")) {
+      window.history.pushState(null, "", href);
+    }
 
     if (mobileMenuOpen) {
       setMobileMenuOpen(false);

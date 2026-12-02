@@ -41,13 +41,12 @@ function ProgramCard({
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.55, delay: idx * 0.08, ease: EASE }}
       whileHover={reduce ? undefined : { y: -5 }}
-      className={`group w-full overflow-hidden rounded-3xl border-b-4 bg-white shadow-[0_10px_28px_rgba(15,23,42,0.08)] transition-shadow duration-300 hover:shadow-[0_16px_38px_rgba(11,70,198,0.14)] ${
+      className={`group w-full rounded-3xl border-b-4 bg-white shadow-[0_10px_28px_rgba(15,23,42,0.08)] transition-shadow duration-300 hover:shadow-[0_16px_38px_rgba(11,70,198,0.14)] ${
         compact ? "" : "sm:w-[calc(50%-0.625rem)] lg:w-[calc((100%-3rem)/3)]"
       } ${isBlue ? "border-[#0B46C6]" : "border-[#C81E1E]"}`}
     >
-      {/* photo */}
       <div
-        className={`w-full overflow-hidden ${
+        className={`w-full overflow-hidden rounded-t-3xl ${
           compact ? "h-40" : "h-44 sm:h-48 lg:h-52"
         }`}
       >
@@ -60,12 +59,11 @@ function ProgramCard({
         />
       </div>
 
-      {/* body */}
       <div className={compact ? "px-3.5 pb-4" : "px-4 pb-5 sm:px-5 sm:pb-6"}>
         <div className="flex items-start gap-2.5 sm:gap-3">
-          <div className="-mt-3 shrink-0 rounded-t-2xl bg-white px-1 pt-1 sm:-mt-3.5 sm:px-1.5 sm:pt-1.5">
+          <div className="relative z-10 -mt-3 shrink-0 rounded-t-2xl bg-white px-1 pt-1 sm:-mt-3.5 sm:px-1.5 sm:pt-1.5">
             <div
-              className={`flex items-center justify-center rounded-xl text-white shadow-md transition-transform duration-300 group-hover:scale-105 ${
+              className={`flex items-center justify-center rounded-xl text-white shadow-md transition-transform duration-200 will-change-transform group-hover:scale-105 ${
                 compact ? "h-11 w-11" : "h-12 w-12 sm:h-13 sm:w-13"
               }`}
               style={{ backgroundColor: accent }}
@@ -130,7 +128,6 @@ export default function OurPrograms({ data }: { data: UniPrograms1Data }) {
       id={data.sectionId}
       className="relative w-full overflow-hidden bg-white py-8 sm:py-12 lg:py-14"
     >
-      {/* ───────── Background theme ───────── */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-gradient-to-b from-white via-[#F4F7FF] to-white" />
         <div
@@ -150,7 +147,6 @@ export default function OurPrograms({ data }: { data: UniPrograms1Data }) {
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* ───────── Heading ───────── */}
         <motion.div
           initial={{ opacity: 0, y: reduce ? 0 : 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -187,7 +183,6 @@ export default function OurPrograms({ data }: { data: UniPrograms1Data }) {
           </p>
         </motion.div>
 
-        {/* ───────── Phone View: Single Front Card + Slide Arrows ───────── */}
         {totalCards > 0 && currentCard && (
           <div className="mt-6 sm:hidden">
             <div className="mx-auto max-w-[300px]">
@@ -249,7 +244,6 @@ export default function OurPrograms({ data }: { data: UniPrograms1Data }) {
           </div>
         )}
 
-        {/* ───────── Tablet & Desktop View: All Cards Grid ───────── */}
         <div className="mt-8 hidden flex-wrap justify-center gap-5 sm:flex lg:gap-6">
           {data.cards.map((program, idx) => (
             <ProgramCard
@@ -264,3 +258,4 @@ export default function OurPrograms({ data }: { data: UniPrograms1Data }) {
     </section>
   );
 }
+
